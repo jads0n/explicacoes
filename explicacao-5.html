@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explica Prof</title>
+    <!-- Bootstrap CSS para tema escuro -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Biblioteca Markdown -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+        .markdown-content {
+            background-color: #2d2d2d;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        /* Estilização para code blocks */
+        pre {
+            background-color: #1e1e1e;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        code {
+            color: #d4d4d4;
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            margin-top: 85px;
+        }
+        .header img {
+            margin-right: 10px;
+            margin-top: 80px;
+            margin-left: 120px;
+        }
+    </style>
+</head>
+<body class="bg-dark text-white">
+    <div class="header">
+        <!-- <img src="/static/tutoria.png" alt="logo" width=60 height=60>
+        <h1 class="mb-4">Explica prof.</h1> -->
+    </div>
+    <div class="container py-5">
+        <div id="markdown-content" class="markdown-content">
+         Claro! Vamos começar entendendo o conceito fundamental para essa questão:
+
+### 1. Conceito de Listas
+
+Em Python, uma **lista** é uma estrutura de dados que armazena uma coleção ordenada de elementos. Esses elementos podem ser de diferentes tipos, como números, strings, ou até outras listas. As listas são muito úteis para armazenar sequências de dados, como no caso do consumo de energia por hora. Podemos acessar cada elemento da lista pelo seu índice (posição), que começa em 0.
+
+Por exemplo, a lista `[10, 20, 30]` tem três elementos, onde o elemento na posição 0 é 10, na posição 1 é 20, e assim por diante.
+
+---
+
+### 2. Entendendo a questão
+
+Você tem uma lista com 24 valores, cada um representando o consumo de energia em uma hora do dia (hora 0 até hora 23). O objetivo é encontrar o intervalo de **3 horas consecutivas** em que o consumo total (soma desses 3 valores) seja o maior.
+
+---
+
+### 3. Planejando a solução
+
+Vamos pensar juntos em como resolver isso:
+
+- Como podemos percorrer a lista para verificar todas as possíveis sequências de 3 horas consecutivas?
+- Como calcular a soma do consumo dessas 3 horas?
+- Como armazenar e comparar essas somas para encontrar a maior?
+- Como identificar o intervalo de horas correspondente a essa maior soma?
+
+---
+
+### 4. Dividindo o código em partes e explicando
+
+#### Parte 1: Receber a lista de consumo
+
+Primeiro, precisamos de uma lista com 24 valores. Em um programa real, podemos pedir para o usuário digitar esses valores, ou podemos usar uma lista fixa para testar.
+
+**Pergunta:** Como você acha que podemos armazenar esses 24 valores em uma lista? Você já conhece alguma forma de ler vários valores e guardar em uma lista?
+
+---
+
+Se o aluno responder que pode usar `input` e `split`, podemos seguir por aí.
+
+Aqui está um exemplo para ler os valores:
+
+```python
+consumo = list(map(float, input("Digite o consumo de cada hora, separados por espaço: ").split()))
+```
+
+Esse código lê uma linha com 24 números separados por espaço e converte para uma lista de floats.
+
+---
+
+#### Parte 2: Percorrer a lista para calcular as somas de 3 horas consecutivas
+
+Agora, queremos analisar todas as sequências de 3 elementos consecutivos na lista. Como a lista tem 24 elementos, o último intervalo de 3 horas começa na posição 21 (índice 21, 22 e 23).
+
+**Pergunta:** Como podemos usar um laço `for` para percorrer essas posições de 0 até 21?
+
+---
+
+Vamos fazer isso:
+
+```python
+for i in range(22):  # de 0 até 21
+    soma = consumo[i] + consumo[i+1] + consumo[i+2]
+    print(f"Soma das horas {i} a {i+2}: {soma}")
+```
+
+Esse código imprime a soma do consumo para cada intervalo de 3 horas consecutivas.
+
+---
+
+#### Parte 3: Encontrar o intervalo com o maior consumo
+
+Agora precisamos:
+
+- Guardar a maior soma encontrada até agora.
+- Guardar o índice inicial desse intervalo.
+- Atualizar esses valores quando encontrarmos uma soma maior.
+
+**Pergunta:** Como podemos guardar a maior soma e o índice inicial? Que valores devemos inicializar antes do laço?
+
+---
+
+Podemos fazer assim:
+
+```python
+maior_soma = -1  # valor inicial baixo para garantir que qualquer soma será maior
+indice_maior = 0
+
+for i in range(22):
+    soma = consumo[i] + consumo[i+1] + consumo[i+2]
+    if soma > maior_soma:
+        maior_soma = soma
+        indice_maior = i
+```
+
+---
+
+#### Parte 4: Exibir o resultado
+
+Por fim, exibimos o intervalo no formato pedido:
+
+```python
+print(f"Intervalo de maior consumo: {indice_maior}-{indice_maior + 2} horas")
+```
+
+---
+
+### Código completo:
+
+```python
+# Recebe a lista de consumo de energia para 24 horas
+consumo = list(map(float, input("Digite o consumo de cada hora, separados por espaço: ").split()))
+
+maior_soma = -1
+indice_maior = 0
+
+# Percorre todos os intervalos de 3 horas consecutivas
+for i in range(22):
+    soma = consumo[i] + consumo[i+1] + consumo[i+2]
+    if soma > maior_soma:
+        maior_soma = soma
+        indice_maior = i
+
+# Exibe o intervalo com o maior consumo total
+print(f"Intervalo de maior consumo: {indice_maior}-{indice_maior + 2} horas")
+```
+
+---
+
+### Desafio para você:
+
+Agora que você entendeu como trabalhar com listas e somar intervalos consecutivos, tente resolver este problema:
+
+> Desenvolva um programa que receba uma lista com 30 temperaturas diárias de um mês e identifique o intervalo de 5 dias consecutivos com a maior média de temperatura. Exiba o intervalo no formato "Intervalo de maior média: X-Y dias".
+
+Se precisar, posso ajudar você a pensar na solução! Quer tentar?
+        </div>
+    </div>
+
+    <script>
+        // Converter conteúdo Markdown para HTML
+        document.addEventListener('DOMContentLoaded', function() {
+            const markdownContent = document.getElementById('markdown-content');
+            const rawMarkdown = markdownContent.textContent;
+            
+            // Configurar marked
+            marked.setOptions({
+                breaks: true,
+                highlight: function(code) {
+                    return hljs.highlightAuto(code).value;
+                }
+            });
+
+            // Renderizar Markdown
+            markdownContent.innerHTML = marked.parse(rawMarkdown);
+        });
+    </script>
+    
+    <!-- Opcional: Highlight.js para syntax highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/styles/default.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explica Prof</title>
+    <!-- Bootstrap CSS para tema escuro -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Biblioteca Markdown -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+        .markdown-content {
+            background-color: #2d2d2d;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        /* Estilização para code blocks */
+        pre {
+            background-color: #1e1e1e;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        code {
+            color: #d4d4d4;
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            margin-top: 85px;
+        }
+        .header img {
+            margin-right: 10px;
+            margin-top: 80px;
+            margin-left: 120px;
+        }
+    </style>
+</head>
+<body class="bg-dark text-white">
+    <div class="header">
+        <!-- <img src="/static/tutoria.png" alt="logo" width=60 height=60>
+        <h1 class="mb-4">Explica prof.</h1> -->
+    </div>
+    <div class="container py-5">
+        <div id="markdown-content" class="markdown-content">
+          Claro! Vamos começar entendendo o conceito de listas, que é fundamental para resolver essa questão.
+
+### 1. Conceito de Listas
+
+Em Python, uma **lista** é uma estrutura de dados que armazena uma coleção ordenada de elementos. Esses elementos podem ser de diferentes tipos (números, strings, outras listas, etc.). As listas são mutáveis, ou seja, podemos alterar seus elementos depois de criá-las. Elas são muito úteis para armazenar e manipular conjuntos de dados.
+
+Por exemplo:
+
+```python
+frutas = ["maçã", "banana", "laranja"]
+```
+
+Aqui, `frutas` é uma lista com três elementos do tipo string.
+
+---
+
+### 2. Analisando a questão
+
+A questão pede para que o programa:
+
+- Receba o nome e a quantidade de empréstimos de vários usuários.
+- Continue recebendo esses dados até que o nome seja uma string vazia (ou seja, o usuário não digite nada e apenas pressione Enter).
+- Armazene essas informações.
+- No final, imprima o nome e a quantidade de empréstimos de cada usuário no formato:  
+  `nome: N empréstimos.`
+
+---
+
+### 3. Pensando na solução
+
+Para armazenar os dados de cada usuário, podemos usar uma lista. Mas como queremos guardar o nome e a quantidade de empréstimos juntos, podemos armazenar cada usuário como uma **lista dentro de uma lista** ou usar uma **tupla** ou até um **dicionário**.
+
+Por simplicidade, vamos usar uma lista onde cada elemento é uma lista com dois elementos: `[nome, quantidade_de_emprestimos]`.
+
+---
+
+### 4. Dividindo o código em partes
+
+#### Parte 1: Criar a lista que vai armazenar os dados e iniciar o loop para receber os dados
+
+Vamos criar uma lista vazia chamada `usuarios` e, em seguida, um loop que vai pedir o nome do usuário.
+
+**Pergunta para você refletir:**  
+Como podemos fazer o programa repetir a entrada de dados até que o nome seja vazio?
+
+---
+
+**Resposta:**  
+Podemos usar um `while True` e dentro do loop, pedir o nome. Se o nome for vazio (`""`), usamos `break` para sair do loop.
+
+---
+
+**Código da Parte 1:**
+
+```python
+usuarios = []
+
+while True:
+    nome = input("Digite o nome do usuário (ou pressione Enter para sair): ")
+    if nome == "":
+        break
+```
+
+---
+
+#### Parte 2: Receber a quantidade de empréstimos para cada usuário
+
+Agora, dentro do loop, após receber o nome, precisamos pedir a quantidade de empréstimos.
+
+**Pergunta para você refletir:**  
+Como garantir que a quantidade de empréstimos seja um número inteiro? E como armazenar essa informação junto com o nome?
+
+---
+
+**Resposta:**  
+Podemos usar a função `int()` para converter a entrada em número inteiro. Depois, adicionamos uma lista com o nome e a quantidade na lista `usuarios` usando o método `append()`.
+
+---
+
+**Código da Parte 2 (continuação da Parte 1):**
+
+```python
+    quantidade = int(input(f"Digite a quantidade de empréstimos para {nome}: "))
+    usuarios.append([nome, quantidade])
+```
+
+---
+
+#### Parte 3: Exibir a lista final com os dados
+
+Depois que o loop terminar (quando o usuário digitar um nome vazio), precisamos mostrar todos os usuários e suas quantidades de empréstimos.
+
+**Pergunta para você refletir:**  
+Como podemos percorrer todos os elementos da lista `usuarios` para imprimir as informações no formato desejado?
+
+---
+
+**Resposta:**  
+Podemos usar um loop `for` para iterar sobre cada item da lista, onde cada item é uma lista `[nome, quantidade]`. Em seguida, imprimimos no formato solicitado.
+
+---
+
+**Código da Parte 3 (completo):**
+
+```python
+for usuario in usuarios:
+    nome = usuario[0]
+    quantidade = usuario[1]
+    print(f"{nome}: {quantidade} empréstimos.")
+```
+
+---
+
+### Código completo final
+
+```python
+usuarios = []
+
+while True:
+    nome = input("Digite o nome do usuário (ou pressione Enter para sair): ")
+    if nome == "":
+        break
+    quantidade = int(input(f"Digite a quantidade de empréstimos para {nome}: "))
+    usuarios.append([nome, quantidade])
+
+for usuario in usuarios:
+    nome = usuario[0]
+    quantidade = usuario[1]
+    print(f"{nome}: {quantidade} empréstimos.")
+```
+
+---
+
+### 5. Desafio para você
+
+Agora que você entendeu, tente resolver esta questão:
+
+> Faça um programa que receba uma lista de produtos e seus preços. Para cada produto, o usuário deve digitar o nome e o preço. O programa deve parar quando o nome do produto for vazio. No final, exiba a lista de produtos com seus preços no formato:  
+> `produto: R$ preço`.
+
+Dica: use uma lista para armazenar os dados, assim como fizemos no exemplo.
+
+---
+
+Se precisar de ajuda, é só chamar! Vamos praticar bastante para fixar o conhecimento.
+
+        </div>
+    </div>
+
+    <script>
+        // Converter conteúdo Markdown para HTML
+        document.addEventListener('DOMContentLoaded', function() {
+            const markdownContent = document.getElementById('markdown-content');
+            const rawMarkdown = markdownContent.textContent;
+            
+            // Configurar marked
+            marked.setOptions({
+                breaks: true,
+                highlight: function(code) {
+                    return hljs.highlightAuto(code).value;
+                }
+            });
+
+            // Renderizar Markdown
+            markdownContent.innerHTML = marked.parse(rawMarkdown);
+        });
+    </script>
+    
+    <!-- Opcional: Highlight.js para syntax highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/styles/default.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+</html>

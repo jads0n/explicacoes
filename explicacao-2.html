@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explica Prof</title>
+    <!-- Bootstrap CSS para tema escuro -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Biblioteca Markdown -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+        .markdown-content {
+            background-color: #2d2d2d;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        /* Estilização para code blocks */
+        pre {
+            background-color: #1e1e1e;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        code {
+            color: #d4d4d4;
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            margin-top: 85px;
+        }
+        .header img {
+            margin-right: 10px;
+            margin-top: 80px;
+            margin-left: 120px;
+        }
+    </style>
+</head>
+<body class="bg-dark text-white">
+    <div class="header">
+        <!-- <img src="/static/tutoria.png" alt="logo" width=60 height=60>
+        <h1 class="mb-4">Explica prof.</h1> -->
+    </div>
+    <div class="container py-5">
+        <div id="markdown-content" class="markdown-content">
+          Claro! Vamos começar entendendo o conceito de **Repetições** em programação.
+
+---
+
+### 1. Conceito de Repetições
+
+Repetições, também chamadas de **laços** ou **loops**, são estruturas que permitem executar um bloco de código várias vezes, enquanto uma condição for verdadeira. Elas são muito úteis para automatizar tarefas repetitivas, como processar listas de dados ou receber várias entradas do usuário.
+
+Em Python, os tipos mais comuns de repetição são:
+
+- **while**: repete enquanto uma condição for verdadeira.
+- **for**: repete para cada item em uma sequência (lista, string, etc).
+
+Além disso, podemos controlar o fluxo da repetição usando:
+
+- **break**: interrompe o laço imediatamente.
+- **continue**: pula para a próxima iteração do laço, ignorando o código restante da iteração atual.
+
+---
+
+### 2. Entendendo o problema
+
+Você precisa criar um programa que:
+
+- Receba repetidamente valores inteiros que representam a quantidade de matéria-prima recebida (valores positivos) ou consumida (valores negativos).
+- Se o usuário digitar `0`, o programa deve encerrar as entradas do dia.
+- Se o valor for menor que -100 ou maior que 100, ele deve ser ignorado (com `continue`).
+- Ao final, mostrar o saldo total da matéria-prima disponível (soma dos valores válidos).
+
+---
+
+### 3. Vamos começar a montar o programa em partes
+
+#### Parte 1: Criar um laço para receber valores até o usuário digitar 0
+
+Pense: como podemos pedir ao usuário para digitar um número várias vezes até que ele digite 0?
+
+- Podemos usar um laço `while True` para repetir indefinidamente.
+- A cada repetição, pedimos um número.
+- Se o número for 0, usamos `break` para sair do laço.
+
+**Pergunta:** Você sabe como pedir um número inteiro ao usuário em Python? (Dica: `input()` e `int()`)
+
+---
+
+Depois de refletir, veja como fica essa parte do código:
+
+```python
+while True:
+    quantidade = int(input("Digite a quantidade de matéria-prima (0 para encerrar): "))
+    if quantidade == 0:
+        break
+```
+
+---
+
+#### Parte 2: Ignorar valores inválidos com continue
+
+Agora, precisamos ignorar valores que sejam menores que -100 ou maiores que 100, pois são considerados errados.
+
+- Após receber o valor, verificamos se ele está fora do intervalo válido.
+- Se estiver, usamos `continue` para pular para a próxima entrada, sem somar o valor.
+
+**Pergunta:** Como podemos escrever uma condição que verifica se o valor é menor que -100 ou maior que 100?
+
+---
+
+Incluindo essa verificação, o código fica assim:
+
+```python
+while True:
+    quantidade = int(input("Digite a quantidade de matéria-prima (0 para encerrar): "))
+    if quantidade == 0:
+        break
+    if quantidade < -100 or quantidade > 100:
+        print("Valor inválido, tente novamente.")
+        continue
+```
+
+---
+
+#### Parte 3: Somar os valores válidos para calcular o saldo
+
+Agora precisamos acumular o total da matéria-prima.
+
+- Inicialize uma variável `saldo` com zero antes do laço.
+- A cada valor válido, some-o ao `saldo`.
+- Após o laço terminar (usuário digitar 0), mostre o saldo.
+
+**Pergunta:** Você sabe como inicializar uma variável e somar valores a ela dentro do laço?
+
+---
+
+Veja o código completo:
+
+```python
+saldo = 0
+
+while True:
+    quantidade = int(input("Digite a quantidade de matéria-prima (0 para encerrar): "))
+    if quantidade == 0:
+        break
+    if quantidade < -100 or quantidade > 100:
+        print("Valor inválido, tente novamente.")
+        continue
+    saldo += quantidade
+
+print("Saldo total de matéria-prima disponível:", saldo)
+```
+
+---
+
+### 4. Recapitulando
+
+- Usamos um `while True` para repetir a entrada até o usuário digitar 0.
+- Usamos `break` para sair do laço quando o dia termina.
+- Usamos `continue` para ignorar valores inválidos.
+- Somamos os valores válidos para obter o saldo final.
+
+---
+
+### 5. Desafio para você
+
+Agora que você entendeu o funcionamento das repetições, tente resolver este exercício parecido:
+
+**Desafio:** Faça um programa que receba notas de alunos (valores entre 0 e 10). Se o valor for inválido (menor que 0 ou maior que 10), ignore e peça novamente. Use `0` para encerrar as entradas e mostre a média das notas válidas ao final.
+
+Se precisar de ajuda, estou aqui para guiar você!
+        </div>
+    </div>
+
+    <script>
+        // Converter conteúdo Markdown para HTML
+        document.addEventListener('DOMContentLoaded', function() {
+            const markdownContent = document.getElementById('markdown-content');
+            const rawMarkdown = markdownContent.textContent;
+            
+            // Configurar marked
+            marked.setOptions({
+                breaks: true,
+                highlight: function(code) {
+                    return hljs.highlightAuto(code).value;
+                }
+            });
+
+            // Renderizar Markdown
+            markdownContent.innerHTML = marked.parse(rawMarkdown);
+        });
+    </script>
+    
+    <!-- Opcional: Highlight.js para syntax highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/styles/default.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+</html>
